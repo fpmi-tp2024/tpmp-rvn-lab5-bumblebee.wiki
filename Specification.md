@@ -99,6 +99,7 @@ classDiagram
 
     class Database {
         -workouts: List~Workout~
+        -goals: List~string~
     }
     
     Workout "*" --* Database
