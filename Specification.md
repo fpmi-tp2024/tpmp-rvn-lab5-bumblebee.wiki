@@ -24,11 +24,27 @@ flowchart TD;
 title: Class diagram
 ---
 
----
-title: Class diagram
----
-
 classDiagram
+
+    class WorkoutType {
+        <<enumeration>>
+        CARDIO
+        HIIT
+        UPPER
+        CHEST
+        BACK
+        ARMS
+        LOWER
+        GLUTES
+        LEGS
+        CORE
+        ABS
+        RUNNING
+        CYCLING
+        SWIMMING
+        YOGA
+        PILATES
+    }
 
     class Date {
         -day : int
@@ -37,41 +53,58 @@ classDiagram
         +getDay() int
         +getMonth() int
         +getYear() int 
-        +getDay(int) void
-        +getMonth(int) void
-        +getYear(int) void
+        +setDay(int) bool
+        +setMonth(int) bool
+        +setYear(int) bool
         +validate() bool
         +printInfo() void
     }
 
     class Workout {
+        -id : int
+        -duration : int
+        -type : WorkoutType
+        -calculateCalories() double
+        +getDuration() WorkoutType
+        +getType() int
+        +setDuration(int) bool
+        +setType(WorkoutType) bool
+        +validate() bool
+        +printInfo() void
     }
 
     class User {
-        -id : int
-        -id : int
-        -id : int
-        -id : int
-        +validate() bool 
+        -name : string
+        -age : int
+        -height : double
+        -weight : double
+        +getName() string
+        +getAge() int
+        +getHeight() double
+        +getWeight() double
+        +getName(string) bool
+        +getAge(int) bool
+        +getHeight(double) bool
+        +getWeight(double) bool
+        +validate() bool
+        +printInfo() void
+        +addWorkout() bool
+        +deleteWorkout() bool
+        +editWorkout() bool
+        +setGoal() bool
+        +trackProgress(int) void
+        +viewStatistics() void
+        +changeProfile(int) bool
     }
 
+    class Database {
+        -workouts: List~Workout~
+    }
     
-
-    Address "1" --o Product
-    Producer "1" --o Product
-    Date "1" --o Product
-    Product "*" --o Shop
-    Shop "*" o-- Chain
-
-    Address "1" --o Customer
-    User --o Customer
-    Customer o-- "*" Order
-    User --o Administrator
+    Workout "*" --* Database
+    Workout <-- "1" WorkoutType
+    Workout *-- "1" Date
+    User .. Database
     
-    Order o-- "1" Cart
-    Order o-- "1" Shipping
-
-    Product "*" --o Cart
-    Shop "1" --o Order
 
  ```
