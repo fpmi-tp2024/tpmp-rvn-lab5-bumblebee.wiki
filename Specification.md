@@ -32,7 +32,7 @@ Variables:
 
 Functions:
 - **`get`** - template for each variable, returning the value of selected variable;
-- **`set`** - template for each variable, taking the vaue as an argument for selected variable, returning the status of success as a bool-type;
+- **`set`** - template for each variable, taking the val``ue as an argument for selected variable, returning the status of success as a bool-type;
 - **`validate()`** - function for checking the validity of current variables' values, returning the status of succes as a bool-type;
 - **`printInfo()`** - function for printing the object in user-friendly form, template for print: "_DD.MM.YYYY_".
 
@@ -45,37 +45,31 @@ Variables:
 
 Functions:
 - **`get`** - template for each variable, returning the value of selected variable;
-- **`set`** - template for each variable, taking the vaue as an argument for selected variable, returning the status of success as a bool-type;
-- **`calculateCalories`** - function for calculating calories depending on the duration, type and physiological parameters of user;
+- **`set`** - template for each variable, taking the value as an argument for selected variable, returning the status of success as a bool-type;
+- **`calculateCalories`** - function for calculating calories depending on the duration, type and physiological parameters of user, returning the calories as a double-type;
 - **`validate()`** - function for checking the validity of current variables' values, returning the status of succes as a bool-type;
 - **`printInfo()`** - function for printing the object in user-friendly form, template for print: "Workout #_id_: _type_, _duration_ mins, _calculateCalories()_ calories consumed."
 
 ### User object
 
-    class User {
-        -name : string
-        -age : int
-        -height : double
-        -weight : double
-        +getName() string
-        +getAge() int
-        +getHeight() double
-        +getWeight() double
-        +getName(string) bool
-        +getAge(int) bool
-        +getHeight(double) bool
-        +getWeight(double) bool
-        +validate() bool
-        +printInfo() void
-        +addWorkout() bool
-        +deleteWorkout() bool
-        +editWorkout() bool
-        +setGoal() bool
-        +trackProgress(int) void
-        +viewStatistics() void
-        +changeProfile(int) bool
-    }
+Variables:
+- **`name`**, represents name of the user
+- **`age`**, represents age of the user
+- **`height`**, represents height of the user in inches
+- **`weight`**, represents weight of the user in pounds
 
+Functions:
+- **`get`** - template for each variable, returning the value of selected variable;
+- **`set`** - template for each variable, taking the value as an argument for selected variable, returning the status of success as a bool-type;
+- **`validate()`** - function for checking the validity of current variables' values, returning the status of succes as a bool-type;
+- **`printInfo()`** - function for printing the object in user-friendly form, template for print: "_name_, _age_ y.o., _height_/12'_height_%12'', _weight_ pds.";
+- **`addWorkout()`** - function for adding the new workout to database which asks for details (type and duration) via console, returning the status of success as a bool-type;
+- **`deleteWorkout()`** - function for deleting the existing workout from database which asks for details (id) via console, returning the status of success as a bool-type;
+- **`editWorkout()`** - function for editing the existing workout in database which asks for details (id, type, duration) via console, returning the status of success as a bool-type;
+- **`setGoal()`** - function for setting user's goals which asks for details (type, as a calorie count, duration, types of workouts) via console, returning the status of success as a bool-type;
+- **`trackProgress(int)`** - function for tracking progress, taking the id-value of goal as an argument, showing the current progress of user;
+- **`viewStatistics()`** - function for showing the total statistics as a total of calories consumed, types of workouts and summary of their durations;
+- **`changeProfile(int)`** - function for changing the user's data, taking the type of data for change (0 - name, 1 - age, 2 - height, 3 - weight) as an argument and asking for details via console, returning the status of success as a bool-type.
 
  ```mermaid
 
@@ -137,10 +131,10 @@ classDiagram
         +getAge() int
         +getHeight() double
         +getWeight() double
-        +getName(string) bool
-        +getAge(int) bool
-        +getHeight(double) bool
-        +getWeight(double) bool
+        +setName(string) bool
+        +setAge(int) bool
+        +setHeight(double) bool
+        +setWeight(double) bool
         +validate() bool
         +printInfo() void
         +addWorkout() bool
