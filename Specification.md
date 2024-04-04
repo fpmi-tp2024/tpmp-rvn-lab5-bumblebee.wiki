@@ -21,13 +21,14 @@ Variables:
 - **`id`**, represents id of the workout, serves as a primary autoincrement key in database
 - **`duration`**, represents duration of the workout in minutes
 - **`type`**, represents type of the workout from the enumeration
+- **`date`**, represents date of the workout
 
 Functions:
 - **`get`** - template for each variable, returning the value of selected variable;
 - **`set`** - template for each variable, taking the value as an argument for selected variable, returning the status of success as a bool-type;
 - **`calculateCalories`** - function for calculating calories depending on the duration, type and physiological parameters of user, returning the calories as a double-type;
 - **`validate()`** - function for checking the validity of current variables' values, returning the status of succes as a bool-type;
-- **`printInfo()`** - function for printing the object in user-friendly form, template for print: "Workout #_id_: _type_, _duration_ mins, _calculateCalories()_ calories consumed."
+- **`printInfo()`** - function for printing the object in user-friendly form, template for print: "Workout #_id_ (_date_): _type_, _duration_ mins, _calculateCalories()_ calories consumed."
 
 ### User object
 
@@ -135,5 +136,59 @@ classDiagram
     Workout *-- "1" Date
     User .. Database
     
+ ```
+
+## Project Components
+
+
+ ```mermaid
+
+---
+title: Component diagram
+---
+
+classDiagram
+
+    namespace Application {
+
+        class User {
+            <<component>>
+        }
+
+        class System {
+            <<component>>
+        }
+
+    }
+
+    class Database 
+
+    User-->System
+    System-->Database
 
  ```
+
+ ```mermaid
+
+---
+title: File diagram
+---
+
+flowchart TD;
+
+    File_1[main.cpp]
+    File_2[user.cpp]-->File_1
+    File_3[workout.cpp]-->File_1
+    File_4[data.cpp]-->File_3
+    File_5[user.h]-->File_2
+    File_6[workout.h]-->File_3
+    File_7[data.h]-->File_4
+    File_8[database.db]-->File_1
+    File_9((C++ Libraries))-->File_1
+    File_9((C++ Libraries))-->File_2
+    File_9((C++ Libraries))-->File_3
+    File_9((C++ Libraries))-->File_4
+
+ ```
+
+## Project Database
