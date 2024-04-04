@@ -140,7 +140,6 @@ classDiagram
 
 ## Project Components
 
-
  ```mermaid
 
 ---
@@ -192,3 +191,41 @@ flowchart TD;
  ```
 
 ## Project Database
+
+ ```mermaid
+
+---
+title: Database diagram
+---
+
+classDiagram
+
+    namespace Database {
+        
+        class WORKOUTS {
+            + id : PRIMARY AUTOINCREMENT INTEGER
+            + day : INTEGER
+            + month : INTEGER
+            + year : INTEGER
+            + type : INTEGER
+            + duration : INTEGER
+            + calories : REAL
+        }
+        
+        class GOALS {
+            + id : PRIMARY AUTOINCREMENT INTEGER
+            + goal : TEXT
+        }
+        
+        class CONFIG {
+            + type: PRIMARY INTEGER
+            + coefficient_duration : REAL
+            + coefficient_height : REAL
+            + coefficient_weight: REAL
+        }
+
+    }
+    
+    WORKOUTS <|-- CONFIG
+
+ ```
