@@ -44,3 +44,57 @@ flowchart TD;
     User((User))-->Action_7[Change profile]-->Application((Application))-->Action_8[Validate]-->Database[(Database)]
 
  ```
+
+## User Sequences
+
+ ```mermaid
+
+---
+title: Sequence diagram
+---
+
+sequenceDiagram
+
+    User->>Application: login
+    par Verification
+        loop hourly
+            Application->>+User: check login
+            User-->>-Application: login
+            alt success
+                Application-->>User: continue session
+            else fail
+                Application-->>User: finish session
+            end
+        end
+    and Session
+        User-->>+Application: session
+        par interact workout
+            User-->>Application: edit a workout
+            alt success
+                Application-->>Database: update info
+            else fail
+                Application-->>User: error message
+            end
+        and interact goals
+            User-->>Application: edit a goal
+            alt success
+                Application-->>Database: update info
+            else fail
+                Application-->>User: error message
+            end
+        and interact statistics
+            User-->>Application: show statistics
+            Application-->>User: statistics message
+        and interact profile
+            User-->>Application: edit a profile
+            alt success
+                Application-->>Database: update info
+            else fail
+                Application-->>User: error message
+            end
+        end
+    end
+
+ ```
+
+ ```mermaid
