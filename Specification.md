@@ -1,5 +1,8 @@
 # Specification
 
+
+
+
  ```mermaid
 
 ---
@@ -18,11 +21,26 @@ flowchart TD;
 
  ```
 
- ```mermaid
+## Project Objects
 
----
-title: Class diagram
----
+### Date object 
+
+Variables:
+- **`Day`**, represents day of the date;
+- **`Month`**, represents month of the date;
+- **`Year`**, represents year of the date.
+
+Functions:
+- **`get`** - template for each variable, returning the value of selected variable;
+- **`set`** - template for each variable, taking the vaue as an argument for selected variable, returning the status of success as a bool-type;
+- **`validate()`** - function for checking the validity of current variables' values, returning the status of succes as a bool-type;
+- **`printInfo()`** - function for printing the object in user-friendly form, template for print: DD.MM.YYYY.
+
+### Workout object
+
+
+
+ ```mermaid
 
 classDiagram
 
