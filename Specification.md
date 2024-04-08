@@ -224,6 +224,14 @@ classDiagram
             + coefficient_weight: REAL
         }
 
+        class USER {
+            + id : PRIMARY AUTOINCREMENT INTEGER
+            + name : TEXT
+            + age : INTEGER
+            + height : REAL
+            + weight : REAL
+        }
+
     }
     
     WORKOUTS <|-- CONFIG
