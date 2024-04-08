@@ -235,5 +235,7 @@ classDiagram
     }
     
     WORKOUTS <|-- CONFIG
+    WORKOUTS <|-- USER
+    GOALS <|-- USER
 
  ```
