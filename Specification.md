@@ -219,18 +219,25 @@ title: File diagram
 
 flowchart TD;
 
-    File_1[main.cpp]
-    File_2[user.cpp]-->File_1
-    File_3[workout.cpp]-->File_1
-    File_4[data.cpp]-->File_3
-    File_5[user.h]-->File_2
-    File_6[workout.h]-->File_3
-    File_7[data.h]-->File_4
-    File_8[database.db]-->File_1
-    File_9((C++ Libraries))-->File_1
-    File_9((C++ Libraries))-->File_2
-    File_9((C++ Libraries))-->File_3
-    File_9((C++ Libraries))-->File_4
+    File_1[main.cpp]<--File_11;
+    File_2[user.cpp]
+    File_3[workout.cpp]
+    File_4[date.cpp]
+    File_5[goal.cpp]
+    File_6[database.cpp]
+    File_7[terminal.cpp]
+    File_50[sqlite3.c]
+    File_51[sqlite3.h]
+    File_9[user.h]
+    File_10[workout.h]
+    File_11[date.h]
+    File_12[goal.h]
+    File_13[database.h]
+    File_14[terminal.h]
+    File_100((C++ Libraries))-->File_1
+    File_100((C++ Libraries))-->File_2
+    File_100((C++ Libraries))-->File_3
+    File_100((C++ Libraries))-->File_4
 
  ```
 
