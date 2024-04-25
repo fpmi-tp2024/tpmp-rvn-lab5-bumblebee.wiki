@@ -198,15 +198,20 @@ classDiagram
             <<component>>
         }
 
+        class TerminalUI {
+            <<component>>
+        }
+
         class System {
             <<component>>
         }
 
     }
-
     class Database 
 
-    User-->System
+    User-->TerminalUI
+    TerminalUI-->System
+    TerminalUI-->Database
     System-->Database
 
  ```
@@ -219,25 +224,35 @@ title: File diagram
 
 flowchart TD;
 
-    File_1[main.cpp]<--File_11;
+    File_1[main.cpp]
     File_2[user.cpp]
     File_3[workout.cpp]
     File_4[date.cpp]
     File_5[goal.cpp]
     File_6[database.cpp]
     File_7[terminal.cpp]
-    File_50[sqlite3.c]
-    File_51[sqlite3.h]
-    File_9[user.h]
-    File_10[workout.h]
-    File_11[date.h]
-    File_12[goal.h]
-    File_13[database.h]
-    File_14[terminal.h]
+    File_8((SQLite3))-->File_6
+    File_8((SQLite3))-->File_14
+    File_9[user.h]-->File_14
+    File_9[user.h]-->File_2
+    File_10[workout.h]-->File_14
+    File_10[workout.h]-->File_3
+    File_11[date.h]-->File_14
+    File_11[date.h]-->File_4
+    File_12[goal.h]-->File_5
+    File_13[database.h]-->File_14
+    File_13[database.h]-->File_6
+    File_14[terminal.h]-->File_7
+    File_14[terminal.h]-->File_6
+    File_14[terminal.h]-->File_1
     File_100((C++ Libraries))-->File_1
     File_100((C++ Libraries))-->File_2
     File_100((C++ Libraries))-->File_3
     File_100((C++ Libraries))-->File_4
+    File_100((C++ Libraries))-->File_5
+    File_100((C++ Libraries))-->File_6
+    File_100((C++ Libraries))-->File_7
+    File_100((C++ Libraries))-->File_14
 
  ```
 
