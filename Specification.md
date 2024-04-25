@@ -30,6 +30,16 @@ Functions:
 - **`validate()`** - function for checking the validity of current variables' values, returning the status of succes as a bool-type;
 - **`printInfo()`** - function for printing the object in user-friendly form, template for print: "Workout #_id_ (_date_): _type_, _duration_ mins, _calculateCalories()_ calories consumed."
 
+### Goal object
+
+Variables:
+- **`id`**, represents id of the workout, serves as a primary autoincrement key in database
+- **`goal`**, represents the sense of the goal
+
+Functions:
+- **`get`** - template for each variable, returning the value of selected variable;
+- **`set`** - template for each variable, taking the value as an argument for selected variable, returning the status of success as a bool-type.
+
 ### User object
 
 Variables:
@@ -50,6 +60,40 @@ Functions:
 - **`trackProgress(int)`** - function for tracking progress, taking the id-value of goal as an argument, showing the current progress of user;
 - **`viewStatistics()`** - function for showing the total statistics as a total of calories consumed, types of workouts and summary of their durations;
 - **`changeProfile(int)`** - function for changing the user's data, taking the type of data for change (0 - name, 1 - age, 2 - height, 3 - weight) as an argument and asking for details via console, returning the status of success as a bool-type.
+
+### Database object
+
+Variables:
+- **`workouts`**, represents data of workouts
+- **`goals`**, represents data of goals
+- **`database`**, represents the object of database in sqlite3
+
+Functions:
+- **`get`** - template for each variable, returning the value of selected variable;
+- **`deleteWorkout()`** - function for deleting the existing workout from database which asks for details (id) via console, returning the status of success as a bool-type;
+- **`deleteGoal()`** - function for deleting the existing goal from database which asks for details (id) via console, returning the status of success as a bool-type;
+- **`addWorkout()`** - function for adding the new workout to database which asks for details (type and duration) via console, returning the status of success as a bool-type;
+- **`addGoal()`** - function for adding the new goal to database which asks for details (description) via console, returning the status of success as a bool-type;
+- **`editWorkout()`** - function for editing the existing workout in database which asks for details (id, type, duration) via console, returning the status of success as a bool-type;
+- **`editGoal()`** - function for editing the existing goal in database which asks for details (description) via console, returning the status of success as a bool-type;
+- **`editProfile()`** - function for editing the profile data in database which asks for details (user's data) via console, returning the status of success as a bool-type.
+
+### Terminal object
+
+Variables:
+- **`user`**, represents the object of the user
+- **`database`**, represents the object of database in sqlite3
+
+Functions:
+- **`start()`** - initialising the process of project;
+- **`showWorkouts()`** - function for showing the existing workouts from database which asks for details (id) via console, returning the status of success as a bool-type;
+- **`showGoals()`** - function for showing the existing goals from database which asks for details (id) via console, returning the status of success as a bool-type;
+- **`editWorkout()`** - function for editing the existing workout in database which asks for details (id, type, duration) via console, returning the status of success as a bool-type;
+- **`editGoal()`** - function for editing the existing goal in database which asks for details (description) via console, returning the status of success as a bool-type;
+- **`editProfile()`** - function for editing the profile data in database which asks for details (user's data) via console, returning the status of success as a bool-type.
+- **`editProfile()`** - function for editing the configuration in database which asks for details (config's data) via console, returning the status of success as a bool-type.
+- **`actionsWorkout()`** - function for representing the choices of varying of the workout to database which asks for details (type and duration) via console, returning the status of success as a bool-type;
+- **`actionGoal()`** - function for representing the choices of varying of the goal to database which asks for details (type and duration) via console, returning the status of success as a bool-type.
 
  ```mermaid
 
