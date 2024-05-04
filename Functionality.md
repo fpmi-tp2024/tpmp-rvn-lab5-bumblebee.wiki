@@ -96,5 +96,3 @@ sequenceDiagram
     end
 
  ```
-
- ```mermaid
